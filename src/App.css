@@ -1,51 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200&display=swap');
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  color: #0f0f0f;
 }
 
-html,
-body {
-  font-family: "Roslindale Display Condensed";
-  background: #c6d5c6;
+li,
+a {
+  list-style-type: none;
+  text-decoration: none;
+  color: #333;
 }
 
-.nav {
+/* -----NavBar----- */
+.header {
   position: fixed;
   width: 100%;
+}
+
+.header .navbar {
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
-.nav-links {
+.header .logo {
+  margin: 1rem 2rem;
+  font-size: 2rem;
+  font-family: 'Great Vibes', cursive;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.hamburger {
+  display: none;
+}
+
+.header .nav-menu {
   display: flex;
 }
 
-.logo,
-.nav-item {
-  margin: 2em;
-  font-weight: 400;
-  font-size: 1.5vw;
+.header .nav-item a {
+  margin: 1rem 2rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: lighter;
 }
 
-h1 {
-  width: 80%;
+.header .nav-item a:hover {
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #333;
+}
+
+@media screen and (max-width: 940px) {
+  .header {
+    max-width: 100%;
+  }
+
+  .header .navbar {
+    max-width: 100%;
+  }
+
+  .header .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  .header .nav-item a {
+    font-weight: bold;
+  }
+
+  .hamburger {
+    display: block;
+    margin: 2rem;
+  }
+
+  .nav-menu {
+    position: fixed;
+    left: -100%;
+    top: 80px;
+    flex-direction: column;
+    background-color: rgba(214, 214, 214, 1);
+    width: 100%;
+    height: 75vh;
+    z-index: 999;
+    text-align: center;
+    transition: 0.3s;
+  }
+
+  .nav-menu.active {
+    left: 0;
+  }
+
+  .nav-item {
+    margin: 1.5rem;
+  }
+}
+
+/* -----Footer----- */
+footer {
+  width: 100%;
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  font-weight: 500;
-  font-size: 10vw;
-  line-height: 1;
-  text-transform: uppercase;
+  bottom : 0;
 }
 
-a {
-  text-decoration: none;
-  font-weight: 500;
+footer p {
+  margin: 0.5rem;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
 }
+
+/* -----Home Page----- */
+.home {
+  height: 100vh !important;
+  width: 100%;
+  background: url(./Assets/Images/Modern_chic_living_room_interior_with_long_sofa\ \(2\).jpg) no-repeat center center/cover;
+}
+
+/* -----Social----- */
+.home .social {
+  display: none;
+  display: flex;
+  position: fixed;
+  flex-direction: column;
+  top: 35%;
+  left: 0;
+}
+
+.home .social ul li {
+  width: 160px;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-left: -100px;
+  transition: 300ms;
+}
+
+.home .social ul li:first-child {
+  background-color: #3b5998;
+}
+
+.home .social ul li:nth-child(2) {
+  background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c);
+}
+
+.home .social ul li:hover {
+  margin-left: -10px;
+}
+
+.home .social ul li a {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 100%;
+  font-family: 'poppins', sans-serif;
+  color: #f8f8f8;
+}
+
+
 
 .slide-in {
   position: fixed;
